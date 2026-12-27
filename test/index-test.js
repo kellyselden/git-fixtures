@@ -8,6 +8,7 @@ const {
 } = require('../src');
 const { createTmpDir } = require('../src/tmp');
 const execa = require('execa');
+const os = require('os');
 
 describe(function() {
   describe(gitInit, function() {
@@ -30,7 +31,7 @@ describe(function() {
 
       expect(stdout).to.include('nothing to commit');
 
-      expect(cwd).to.startWith(require('os').tmpdir());
+      expect(cwd).to.startWith(os.tmpdir());
     });
   });
 
@@ -63,7 +64,7 @@ describe(function() {
 
       expect(remoteCommit).to.equal(localCommit);
 
-      expect(remotePath).to.startWith(require('os').tmpdir());
+      expect(remotePath).to.startWith(os.tmpdir());
     });
   });
 });

@@ -1,15 +1,13 @@
-'use strict';
-
-const path = require('path');
-const fs = require('fs-extra');
-const execa = require('execa');
-const fixturify = require('fixturify');
-const { createTmpDir } = require('./tmp');
-const {
-  gitInit: _gitInit,
+import path from 'node:path';
+import fs from 'fs-extra';
+import execa from 'execa';
+import fixturify from 'fixturify';
+import { createTmpDir } from './tmp.js';
+import {
+  gitInit as _gitInit,
   gitStatus,
   gitRemoveAll,
-} = require('git-diff-apply');
+} from 'git-diff-apply';
 
 const DEFAULT_BRANCH_NAME = 'master';
 const branchName = 'foo';
@@ -354,7 +352,7 @@ async function cloneRemote({
   return remotePath;
 }
 
-module.exports = {
+export {
   gitInit,
   commit,
   postCommit,

@@ -1,14 +1,12 @@
-'use strict';
-
-const { describe } = require('./helpers/mocha');
-const { expect } = require('./helpers/chai');
-const {
+import { describe, beforeEach } from './helpers/mocha.js';
+import { expect } from './helpers/chai.js';
+import {
   gitInit,
   cloneRemote,
-} = require('../src');
-const { createTmpDir } = require('../src/tmp');
-const execa = require('execa');
-const os = require('os');
+} from '../src/index.js';
+import { createTmpDir } from '../src/tmp.js';
+import execa from 'execa';
+import os from 'node:os';
 
 describe(function() {
   describe(gitInit, function() {

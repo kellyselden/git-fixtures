@@ -1,7 +1,6 @@
-'use strict';
+import { use } from 'chai';
+import chaiString from 'chai-string';
 
-const chai = require('chai');
+use(chaiString);
 
-chai.use(require('chai-string'));
-
-module.exports = chai;
+export * from 'chai';

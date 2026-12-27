@@ -1,8 +1,8 @@
-'use strict';
+import { promisify } from 'node:util';
+import tmp from 'tmp';
 
-const { promisify } = require('util');
-const createTmpDir = promisify(require('tmp').dir);
+const createTmpDir = promisify(tmp.dir);
 
-module.exports = {
+export {
   createTmpDir,
 };

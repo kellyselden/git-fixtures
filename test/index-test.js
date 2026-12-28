@@ -5,7 +5,7 @@ import {
   cloneRemote,
 } from '../src/index.js';
 import { createTmpDir } from '../src/tmp.js';
-import execa from 'execa';
+import { execa } from 'execa';
 import os from 'node:os';
 
 describe(function() {

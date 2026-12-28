@@ -1,6 +1,6 @@
 import path from 'node:path';
 import fs from 'fs-extra';
-import execa from 'execa';
+import { execa } from 'execa';
 import fixturify from 'fixturify';
 import { createTmpDir } from './tmp.js';
 import {

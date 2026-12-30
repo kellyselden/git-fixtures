@@ -216,7 +216,7 @@ async function processIo({
 
     ps.stderr.pipe(process.stdout);
 
-    ps.on('exit', async() => {
+    ps.nodeChildProcess.on('exit', async() => {
       try {
         let obj = await processExit({
           promise: Promise.reject(stderr),

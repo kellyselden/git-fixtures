@@ -19,16 +19,13 @@ async function git(args, options) {
   return stdout;
 }
 
-function toLines(string) {
-  return string.split(/\r?\n/).filter(Boolean);
-}
-
 async function getLocalBranchNames(cwd) {
   let stdout = await git(['for-each-ref', '--format', '%(refname:short)', 'refs/heads'], {
     cwd,
+    lines: true,
   });
 
-  return toLines(stdout);
+  return stdout;
 }
 
 async function gitInit({
